@@ -4,7 +4,7 @@
 
 A Cloudflare Worker that shows a request from both sides at once: what Cloudflare's edge sees about the connection (TLS, JA3/JA4, JA4 signals, bot score, JS detection, geo and network metadata), next to what client-side fingerprinting code can collect from the same browser (FingerprintJS, ThumbmarkJS, ClientJS, canvas, WebGL, audio, fonts, UA Client Hints).
 
-I built it as a working bench for bot-detection and fingerprinting work. Putting the two views side by side makes it quick to see how a given browser, automation framework, proxy or anti-detect tool looks to the network layer versus to JavaScript, and where those two stories disagree.
+Built as a test harness for bot-detection and fingerprinting research: it surfaces inconsistencies between network-layer and JavaScript-layer signals across browsers, automation frameworks, proxies and anti-detect tooling.
 
 | Edge view (`request.cf` → `botManagement`) | Client view (in-browser fingerprinting) |
 | --- | --- |
