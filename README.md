@@ -14,7 +14,7 @@ Built as a test harness for bot-detection and fingerprinting research: it surfac
 
 ## What it shows
 
-### Server side: what Cloudflare sees
+### Edge telemetry
 
 The dashboard renders the full `request.cf` object, flattened so nested fields are readable, plus the raw request headers. Depending on the zone's plan and features, that includes:
 
