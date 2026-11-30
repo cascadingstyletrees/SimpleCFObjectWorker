@@ -2,11 +2,11 @@
 
 **Live:** [cf.gorkan.com](https://cf.gorkan.com/)
 
-A Cloudflare Worker that shows a request from both sides at once: what Cloudflare's edge sees about the connection (TLS, JA3/JA4, JA4 signals, bot score, JS detection, geo and network metadata), next to what client-side fingerprinting code can collect from the same browser (FingerprintJS, ThumbmarkJS, ClientJS, canvas, WebGL, audio, fonts, UA Client Hints).
+A Cloudflare Worker that shows a request from both sides at once: what Cloudflare's edge sees about the connection (TLS, JA3/JA4, JA4 signals, bot score, JS detection, geo and network metadata), next to the browser fingerprint collected from the same session (FingerprintJS, ThumbmarkJS, ClientJS, canvas, WebGL, audio, fonts, UA Client Hints).
 
 Built as a test harness for bot-detection and fingerprinting research: it surfaces inconsistencies between network-layer and JavaScript-layer signals across browsers, automation frameworks, proxies and anti-detect tooling.
 
-| Edge view (`request.cf` → `botManagement`) | Client view (in-browser fingerprinting) |
+| Edge view (`request.cf` → `botManagement`) | Browser fingerprint |
 | --- | --- |
 | ![Bot Management fields: score, JA3 hash, JA4, JA4 signals, JS detection](docs/edge-bot-signals.png) | ![Client fingerprint card: hardware, UA-CH, audio, fonts, canvas, WebGL and library hashes](docs/client-fingerprint.png) |
 
@@ -25,7 +25,7 @@ The dashboard renders the full `request.cf` object, flattened so nested fields a
 
 The `botManagement` fields only exist on zones with Bot Management enabled. On other zones the Worker still runs and simply shows whatever `request.cf` contains.
 
-### Client side: what JavaScript can collect
+### Browser fingerprinting
 
 All of this runs in the visitor's browser after the page loads:
 
@@ -45,7 +45,7 @@ All of this runs in the visitor's browser after the page loads:
 
 Each library result has a collapsible raw-data panel so you can see exactly which components went into the hash. Each collector runs with a timeout and libraries load from public CDNs (ClientJS has a fallback CDN), so one slow or blocked CDN doesn't break the rest of the page.
 
-The Worker has no storage bindings and doesn't log or persist anything. Client-side results are computed and displayed in the browser and are not sent back to the Worker.
+The Worker has no storage bindings and doesn't log or persist anything. Fingerprints are computed and displayed in the browser and are not sent back to the Worker.
 
 ## Endpoints
 
@@ -87,7 +87,7 @@ In local `wrangler dev`, `request.cf` is a mock, so the edge fields are only rea
 
 ```
 src/index.ts          Routes (Hono app)
-src/view.tsx          Dashboard markup and the client-side fingerprinting script
+src/view.tsx          Dashboard markup and the browser fingerprinting script
 src/utils.ts          Iterative object flattener for request.cf
 src/*.test.ts(x)      Vitest suites
 scripts/wrap-css.js   Wraps built Tailwind CSS into a TS module the Worker can serve
